@@ -1,0 +1,20 @@
+[
+  {
+    "name": "metadata",
+    "attributes": {
+      "org.gradle.status": "release",
+      "org.gradle.usage": "metadata"
+    },
+    "files": [
+      {
+        "name": "forge-1.21.11-61.1.8-metadata.zip",
+        "url": "forge-1.21.11-61.1.8-metadata.zip",
+        "size": 8070,
+        "sha1": "96194fcf7e6f578925347c7d1b19a1a937247896",
+        "sha256": "7851e25026e25151c7c19ba5197e86b03266dea6b186379eab9bc478d626e7d8",
+        "sha512": "a67cb01eca367e15333800519e282c17d775ce35c76edc4ce16a6f36dea02af0eee9b889986315d14bb306ffefe1e50692874a9aef22248ccb49b13d366b1847",
+        "md5": "4e427f5308836b668c4e39916924c653"
+      }
+    ]
+  }
+]

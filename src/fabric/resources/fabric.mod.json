@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "sugarysmp",
+  "version": "1.0",
+  "name": "SugarySMP Economy",
+  "description": "Economy, auction house, orders, quick-sell commands, and a client balance HUD for Fabric and Forge servers.",
+  "authors": [
+    "SugarySMP"
+  ],
+  "license": "All Rights Reserved",
+  "environment": "server",
+  "entrypoints": {
+    "main": [
+      "net.sugarysmp.fabric.SugarySMPFabric"
+    ]
+  },
+  "mixins": [
+    "sugarysmp.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.19.2",
+    "minecraft": "1.21.11",
+    "java": ">=21"
+  }
+}

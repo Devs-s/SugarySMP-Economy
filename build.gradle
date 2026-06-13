@@ -1,0 +1,79 @@
+plugins {
+    id 'java'
+    id 'idea'
+    id 'eclipse'
+    id 'net.minecraftforge.gradle' version '[7.0.3,8)'
+}
+
+version = '1.0'
+group = 'net.sugarysmp'
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+base {
+    archivesName = 'SugarySMP-Economy'
+}
+
+sourceSets {
+    main {
+        java {
+            exclude 'net/doubleenderchest/**'
+        }
+    }
+}
+
+minecraft {
+    mappings channel: 'official', version: '1.21.11'
+
+    runs {
+        configureEach {
+            workingDir = layout.projectDirectory.dir('run')
+            systemProperty 'eventbus.api.strictRuntimeChecks', 'true'
+        }
+
+        register('server') {
+            args '--nogui'
+        }
+
+        register('client')
+    }
+}
+
+repositories {
+    minecraft.mavenizer(it)
+    maven fg.forgeMaven
+    maven fg.minecraftLibsMaven
+    mavenCentral()
+}
+
+dependencies {
+    implementation minecraft.dependency('net.minecraftforge:forge:1.21.11-61.1.8')
+    annotationProcessor 'net.minecraftforge:eventbus-validator:7.0.1'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+tasks.named('jar') {
+    enabled = false
+}
+
+tasks.register('forgeJar', Jar) {
+    dependsOn classes
+    archiveFileName = 'SugarySMP-Economy-1.0-forge-1.21.11.jar'
+    destinationDirectory = layout.buildDirectory.dir('libs')
+    from(layout.buildDirectory.dir('sourceSets/main'))
+    manifest {
+        attributes([
+                'Specification-Title'     : 'SugarySMP Economy',
+                'Specification-Vendor'    : 'SugarySMP',
+                'Specification-Version'   : '1',
+                'Implementation-Title'    : project.name,
+                'Implementation-Version'  : project.version,
+                'Implementation-Vendor'   : 'SugarySMP'
+        ])
+    }
+}
+
+assemble.dependsOn forgeJar

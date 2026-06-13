@@ -1,0 +1,25 @@
+modLoader="javafml"
+loaderVersion="[61,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="sugarysmp"
+version="1.0"
+displayName="SugarySMP Economy"
+authors="SugarySMP"
+description='''Server-side economy, auction house, orders, and quick-sell commands for Forge servers.'''
+displayTest="IGNORE_SERVER_VERSION"
+
+[[dependencies.sugarysmp]]
+    modId="forge"
+    mandatory=true
+    versionRange="[61,)"
+    ordering="NONE"
+    side="SERVER"
+
+[[dependencies.sugarysmp]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[1.21.11,1.22)"
+    ordering="NONE"
+    side="SERVER"

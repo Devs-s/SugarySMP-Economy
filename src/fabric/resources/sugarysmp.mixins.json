@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "package": "net.sugarysmp.fabric.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "CommandsMixin",
+    "EnderChestBlockMixin",
+    "MinecraftServerMixin",
+    "ServerPlayerDeathMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
